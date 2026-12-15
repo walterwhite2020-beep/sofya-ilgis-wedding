@@ -236,7 +236,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
     </div>
   </div>
 
- <!-- БЛОК 4: ПРОГРАММА ДНЯ -->
+<!-- БЛОК 4: ПРОГРАММА ДНЯ -->
 <div class="block anim-item">
   <h2 class="section-title">Программа дня</h2>
   <ul class="timeline-list">
@@ -248,8 +248,14 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
     </li>
     <li>
       <div class="timeline-row">
-        <span class="time">15:00</span>
-        <span class="event">Сбор гостей</span>
+        <span class="time">15:30</span>
+        <span class="event">Сбор гостей на вилле</span>
+      </div>
+    </li>
+    <li>
+      <div class="timeline-row">
+        <span class="time">16:00</span>
+        <span class="event">Начало празднования</span>
       </div>
     </li>
   </ul>
@@ -267,7 +273,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
   </div>
   <div class="location-card">
     <h3>Вилла Перевалово</h3>
-    <div class="loc-time">15:00 — сбор гостей</div>
+    <div class="loc-time">15:30 — сбор гостей</div>
     <p class="loc-address">г. Тюмень, ул. Сосновая 22</p>
     <a class="btn-outline" href="https://2gis.ru/tyumen/firm/70000001093571752" target="_blank" style="font-size:11px;padding:10px 24px">На карте</a>
   </div>
@@ -337,6 +343,11 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
         <label class="choice"><input type="checkbox" name="drinks" value="Ром"> Ром</label>
         <label class="choice"><input type="checkbox" name="drinks" value="Не пью алкоголь"> Не пью алкоголь</label>
       </div>
+      <div class="form-group">
+  <label>Нужен трансфер?</label>
+  <label class="choice"><input type="radio" name="transfer" value="Да" required> Да</label>
+  <label class="choice"><input type="radio" name="transfer" value="Нет, доберусь сам"> Нет, доберусь сам</label>
+</div>
       <div class="form-group">
         <label for="comment">Комментарий (необязательно)</label>
         <textarea id="comment" name="comment" rows="3" placeholder="Аллергии, особенности питания, пожелания..."></textarea>
@@ -437,9 +448,10 @@ document.getElementById('rsvpForm').addEventListener('submit',async function(e){
   e.preventDefault();
   const f=e.target,btn=f.querySelector('button[type=submit]'),orig=btn.innerText;
   btn.innerText='Отправка...';btn.disabled=true;
-  const data={name:f.name.value,phone:f.phone.value,attend:f.attend.value,
-    companion:f.companion.value||'—',
+const data={name:f.name.value,phone:f.phone.value,attend:f.attend.value,
+    companion:[...document.querySelectorAll('.companion-input')].map(i=>i.value.trim()).filter(Boolean).join(', ')||'—',
     drinks:[...f.querySelectorAll('input[name=drinks]:checked')].map(i=>i.value).join(', ')||'—',
+    transfer:f.transfer.value,
     comment:f.comment.value||'—'};
   try{
     await fetch(FORM_URL,{method:'POST',mode:'no-cors',
